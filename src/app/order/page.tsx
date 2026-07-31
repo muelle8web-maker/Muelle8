@@ -35,11 +35,14 @@ export default function OrderPage() {
             <p className="text-foreground/70 mb-8 font-inter font-light leading-relaxed">
               Order ahead and skip the line. Pick up your food hot and fresh directly from our spot inside Market on 8th.
             </p>
-            <button 
-              className="bg-primary text-primary-foreground font-montserrat font-semibold text-sm tracking-widest uppercase px-8 py-4 rounded-full w-full hover:bg-primary/90 transition-colors shadow-sm"
+            <Link
+              href="https://muelle-8-seafood.square.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary text-primary-foreground font-montserrat font-semibold text-sm tracking-widest uppercase px-8 py-4 rounded-full w-full hover:bg-primary/90 transition-colors shadow-sm flex justify-center items-center gap-2"
             >
-              Start Pickup Order
-            </button>
+              Start Pickup Order <ExternalLink size={18} />
+            </Link>
           </div>
 
           {/* DoorDash Delivery Card */}
