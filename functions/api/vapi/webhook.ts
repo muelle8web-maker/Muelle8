@@ -42,7 +42,7 @@ interface CreateOrderArgs {
 interface ToolCall {
   id: string;
   type: string;
-  function: { name: string; arguments: string };
+  function: { name: string; arguments: string | Record<string, unknown> };
 }
 
 function centsToUsd(cents: number): string {
@@ -141,8 +141,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
         let args: CreateOrderArgs;
         try {
-          args = JSON.parse(toolCall.function.arguments);
-        } catch {
+          const rawArgs = toolCall.function.arguments;
+          args = typeof rawArgs === "string" ? JSON.parse(rawArgs) : (rawArgs as unknown as CreateOrderArgs);
+        } catch (err) {
+          console.log("[create_order] failed to parse arguments", toolCall.function.arguments, err);
           return { toolCallId: toolCall.id, result: JSON.stringify({ error: "Invalid arguments" }) };
         }
 
