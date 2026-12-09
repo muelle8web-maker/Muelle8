@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import MenuItemCard from "@/components/MenuItemCard";
-import HeroCarousel from "@/components/HeroCarousel";
 import PlatedScene from "@/components/PlatedScene";
 import { featuredItems } from "@/lib/menu-data";
 
@@ -11,11 +10,6 @@ export default function Home() {
     <div className="min-h-screen pb-0">
       {/* 1. Hero: scroll-driven scene, the aguachile lands in the bowl */}
       <PlatedScene />
-
-      {/* 2. Full-Width Promo Carousel */}
-      <section className="relative w-full">
-        <HeroCarousel />
-      </section>
 
       {/* Nautical wave divider: navy banner rolls into the off-white section */}
       <div className="w-full bg-primary" aria-hidden="true">
