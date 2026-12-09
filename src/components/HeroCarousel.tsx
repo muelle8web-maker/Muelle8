@@ -48,10 +48,10 @@ export default function HeroCarousel() {
             <span className="inline-block bg-accent text-accent-foreground font-montserrat font-black uppercase text-xs md:text-sm px-4 py-2 -rotate-2 shadow-lg mb-4 tracking-wider">
               🔥 LIMITED COLLAB
             </span>
-            <h1 className="font-montserrat font-black text-5xl md:text-7xl lg:text-[92px] text-white leading-[0.88] uppercase tracking-tighter drop-shadow-xl mb-4">
+            <h2 className="font-montserrat font-black text-5xl md:text-7xl lg:text-[92px] text-white leading-[0.88] uppercase tracking-tighter drop-shadow-xl mb-4">
               MUELLE 8 <br />
               <span className="text-accent">× STONE BREWING</span>
-            </h1>
+            </h2>
             <p className="font-inter text-white/90 text-lg md:text-xl max-w-xl mb-8 leading-relaxed drop-shadow-md">
               Baja Tacos & Stone Brews on Tap. The ultimate craft pairing in San Diego.
             </p>

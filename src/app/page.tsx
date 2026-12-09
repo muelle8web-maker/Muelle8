@@ -9,13 +9,13 @@ import { featuredItems } from "@/lib/menu-data";
 export default function Home() {
   return (
     <div className="min-h-screen pb-0">
-      {/* 1. Full-Width Hero Carousel */}
+      {/* 1. Hero: scroll-driven scene, the aguachile lands in the bowl */}
+      <PlatedScene />
+
+      {/* 2. Full-Width Promo Carousel */}
       <section className="relative w-full">
         <HeroCarousel />
       </section>
-
-      {/* Scroll-driven scene: the table sets itself, aguachile lands in the bowl */}
-      <PlatedScene />
 
       {/* Nautical wave divider: navy banner rolls into the off-white section */}
       <div className="w-full bg-primary" aria-hidden="true">
