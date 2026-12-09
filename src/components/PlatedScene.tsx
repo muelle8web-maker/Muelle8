@@ -16,7 +16,7 @@ import {
  * Homepage hero: "the plate comes together."
  *
  * A pinned, scroll-scrubbed scene. The table is already set (napkin, fork,
- * glass, empty stoneware bowl) under "Pull up a chair." As the visitor
+ * empty stoneware bowl) under "Pull up a chair." As the visitor
  * scrolls, the aguachile lowers into the bowl (between the bowl's back wall
  * and its front rim, so it reads as sitting inside), the garnish lands on
  * top, and the closing copy and Order Now CTA come in. The other planes
@@ -94,7 +94,6 @@ function AnimatedScene() {
 
   // The table is already set. Each plane drifts at its own rate for depth:
   // far things move least, the napkin (nearest) moves most.
-  const glassY = useRange(p, [0, 1], ["0vh", "-1.5vh"]);
   const forkY = useRange(p, [0, 1], ["0vh", "1.5vh"]);
   const napkinY = useRange(p, [0, 1], ["0vh", "4vh"]);
 
@@ -141,9 +140,6 @@ function AnimatedScene() {
           </p>
         </motion.div>
 
-        <motion.div className={GLASS_POS} style={{ y: glassY }}>
-          <Glass />
-        </motion.div>
         <motion.div className={FORK_POS} style={{ y: forkY }}>
           <Fork />
         </motion.div>
@@ -173,6 +169,8 @@ function AnimatedScene() {
           <Napkin />
         </motion.div>
 
+        <Atmosphere />
+
         {/* Closing copy */}
         <motion.div
           className={COPY_POS}
@@ -195,8 +193,6 @@ function AnimatedScene() {
 }
 
 // Shared layout so the animated and static scenes compose identically.
-const GLASS_POS =
-  "absolute z-20 right-[6%] bottom-[40%] w-[26vw] max-w-[190px] sm:right-[12%] md:right-[17%] md:bottom-[38%] md:w-[12vw]";
 const FORK_POS =
   "absolute z-30 left-[4%] bottom-[11%] w-[16vw] max-w-[110px] sm:left-[10%] md:left-[22%] md:bottom-[14%] md:w-[6.5vw] -rotate-[8deg]";
 const PLATE_POS =
@@ -240,26 +236,42 @@ function Scrims() {
 }
 
 function PlateShadow() {
+  // Light comes from the back right of the room, so the cast shadow falls
+  // toward the front left; the tight one is where the bowl touches the wood.
   return (
-    <div
-      aria-hidden="true"
-      className="absolute left-[6%] right-[6%] bottom-[-4%] h-[22%] rounded-[50%] bg-black/55 blur-xl"
-    />
+    <>
+      <div
+        aria-hidden="true"
+        className="absolute left-[-2%] right-[12%] bottom-[-7%] h-[26%] rounded-[50%] bg-[#1a0d03]/50 blur-xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute left-[16%] right-[16%] bottom-[0%] h-[9%] rounded-[50%] bg-[#120802]/70 blur-[6px]"
+      />
+    </>
   );
 }
 
-function Glass() {
+/**
+ * One light and one film stock over every layer: a warm spill from the
+ * window glow at the back right, a soft vignette, and fine grain. This is
+ * what makes separately shot cut-outs read as one photograph.
+ */
+function Atmosphere() {
   return (
-    <Image
-      src="/images/plated/glass.webp"
-      alt=""
-      width={129}
-      height={116}
-      loading="eager"
-      className="w-full h-auto drop-shadow-[0_18px_18px_rgba(0,0,0,0.45)]"
-    />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[55]">
+      <div className="absolute inset-0 mix-blend-soft-light bg-[radial-gradient(ellipse_at_85%_5%,rgba(255,196,128,0.35),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,transparent_50%,rgba(12,6,2,0.5)_100%)]" />
+      <div
+        className="absolute inset-0 opacity-[0.16] mix-blend-overlay"
+        style={{ backgroundImage: GRAIN, backgroundSize: "180px 180px" }}
+      />
+    </div>
   );
 }
+
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 function Fork() {
   return (
@@ -269,7 +281,7 @@ function Fork() {
       width={69}
       height={156}
       loading="eager"
-      className="w-full h-auto drop-shadow-[0_10px_8px_rgba(0,0,0,0.5)]"
+      className="w-full h-auto drop-shadow-[-5px_8px_5px_rgba(25,12,0,0.6)]"
     />
   );
 }
@@ -282,7 +294,7 @@ function Napkin() {
       width={136}
       height={204}
       loading="eager"
-      className="h-full w-auto"
+      className="h-full w-auto drop-shadow-[-10px_6px_12px_rgba(25,12,0,0.5)]"
     />
   );
 }
@@ -342,9 +354,6 @@ function StaticScene() {
     >
       <Table />
       <Scrims />
-      <div className={GLASS_POS}>
-        <Glass />
-      </div>
       <div className={FORK_POS}>
         <Fork />
       </div>
@@ -358,6 +367,7 @@ function StaticScene() {
       <div className={NAPKIN_POS}>
         <Napkin />
       </div>
+      <Atmosphere />
       <div className={COPY_POS}>
         <Copy headingLevel="h1" />
       </div>
